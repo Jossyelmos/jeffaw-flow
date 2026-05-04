@@ -1,38 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+    transition: .3s ease;
+}
+
+:root {
+    --primaryColor: hsl(94, 59%, 35%);
+    --hoverColor: #bdf094;
+    --paleGreen: hsl(96, 75%, 86%);
+    --whiteColor: hsl(0, 0%, 100%);
+    --blackColor: hsl(0, 0%, 18%);
+    --textColor: hsl(240, 0%, 48%);
+    --bgColor: hsl(220, 10%, 94%);
+    --greyText: rgb(190, 190, 190);
+    --inputColor: hsl(330, 12%, 97%);
+
+    /* fonts ang Typography */
+    --biggestFontSize: 2.5rem;
+    --h1FontSize: 1.5rem;
+    --h2FontSize: 1.25rem;
+    --h3FontSize: 1rem;
+    --normalFontSize: .938rem;
+    --smallFontSize: .813rem;
+    --smallestFontSize: .75rem;
+}
+
+/* Defualt size */
+html {
+    font-size: 90%;
+}
+
+a {
+    text-decoration: none;
+}
+
+li {
+    list-style: none;
+}
+
+.icon {
+    font-size: var(--h2FontSize);
+    cursor: pointer;
+}
+
+img {
+    width: 100%;
+    height: auto;
+}
+
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
   }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+  
+  .main-content {
+    flex: 1;
+    min-width: 0; /* IMPORTANT: prevents overflow issues */
+    height: 100vh;
+    overflow-y: auto;
+    background: #f9fafb;
+    padding: 20px;
+    transition: margin-left 0.3s ease;
   }
-  to {
-    transform: rotate(360deg);
-  }
+
+.flex {
+    display: flex;
+    align-items: center;
 }
+
+.grid {
+    display: grid;
+    align-items: center;
+    gap: 1.1rem;
+}
+
+.btn {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px var(--inputColor);
+    padding: 0.8rem 1rem;
+    color: var(--textColor);
+}
+
+.btn .icon {
+    margin-left: 0.5rem;
+}
+
+.btn:hover {
+    background: var(--paleGreen);
+    color: var(--primaryColor);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #f9fafb;
+}
+
+/* .container {
+    position: relative;
+    width: 95vw;
+    height: 95vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bgColor);
+    overflow: hidden;
+    border-right: 1rem;
+    box-shadow: 2px 2px 8px var(--greyText);
+} */
+
+/* Hide the scroll thumb */
+
+/* ::-webkit-scrollbar {
+    display: none;
+} */

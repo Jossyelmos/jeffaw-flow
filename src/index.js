@@ -1,8 +1,21 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
 import App from './App';
-import reportWebVitals from './reportWebVitals';
+import axios from "axios";
+
+// 🔥 CAPTURE TOKEN FROM URL BEFORE REACT LOADS
+const params = new URLSearchParams(window.location.search);
+const token = params.get("token");
+
+console.log("INDEX TOKEN:", token);
+
+if (token) {
+  localStorage.setItem("token", token);
+  axios.defaults.headers.common["x-auth-token"] = token;
+
+  // clean URL
+  window.history.replaceState({}, document.title, "/");
+}
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -11,7 +24,3 @@ root.render(
   </React.StrictMode>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
